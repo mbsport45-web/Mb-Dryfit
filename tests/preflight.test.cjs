@@ -261,6 +261,6 @@ test('OC paga é definitiva: sem desmarcar, editar ou excluir, e número repetid
   assert.doesNotMatch(orders,/undoPaid|Desmarcar pago/);
   assert.match(orders,/if\(o&&locked\(o\)\)\{notify\(lockedMessage\(o\),true\);return;\}/);
   assert.match(orders,/sameOcNumber\(o\.oc,row\.oc\)/);
-  assert.match(rules,/allow update: if !paymentLocked\(\) && \(/);
+  assert.match(rules,/allow update: if !paymentLocked\(\) && \(\(/);
   assert.match(sheets,/isPaymentLocked\(found\.data\(\)\)/);
 });
