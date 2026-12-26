@@ -592,7 +592,7 @@ service cloud.firestore {
         && request.resource.data.createdBy == request.auth.uid
         && request.resource.data.createdAt == request.time;
 
-      allow update: if !paymentLocked() && (
+      allow update: if !paymentLocked() && ((
         // Esta condição vem primeiro: numa troca de nome, a validação longa
         // abaixo estouraria o limite de expressões e recusaria a gravação.
         request.resource.data.office == resource.data.office
